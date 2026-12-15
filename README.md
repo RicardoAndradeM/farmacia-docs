@@ -1,7 +1,7 @@
 # Sistema de Gestão Farmacêutica
 ## Planejamento do produto, tecnologias e roadmap
 
-**Versão:** 1.0  
+**Versão:** 1.2  
 **Tipo:** Projeto de portfólio com potencial comercial  
 **Público-alvo inicial:** Farmácias de pequeno porte
 
@@ -59,14 +59,13 @@ A escolha das tecnologias considera três fatores: produtividade, facilidade de 
 
 ## 3.1. Frontend
 
-**React + TypeScript + Vite**
+**React + Vite**
 
 Responsável pela interface e experiência do usuário.
 
 Tecnologias complementares:
 
 - React: construção da interface.
-- TypeScript: tipagem estática e maior segurança no desenvolvimento.
 - Vite: ambiente de desenvolvimento e build.
 - React Router: gerenciamento de rotas.
 - TanStack Query: gerenciamento de dados e requisições à API.
@@ -75,38 +74,80 @@ Tecnologias complementares:
 - Tailwind CSS: estilização.
 - shadcn/ui: componentes reutilizáveis.
 
-A utilização de TypeScript é recomendada desde o início, especialmente para manter a organização do projeto conforme ele cresce.
+## 3.2. Backend — Pendente de decisão
 
-## 3.2. Backend
+Duas alternativas estão sendo consideradas para o desenvolvimento do backend.
 
-**Python + Django + Django REST Framework**
+### Alternativa A — Python + Django + Django REST Framework
 
-Responsável pelas regras de negócio, autenticação, processamento de dados e disponibilização da API.
-
-Justificativas:
-
-- Django oferece uma estrutura bastante completa.
-- ORM integrado para comunicação com o banco.
+- Django: framework principal.
+- Django REST Framework: construção da API REST.
+- ORM integrado.
 - Sistema de autenticação e permissões.
-- Django Admin para acelerar tarefas administrativas.
-- Django REST Framework facilita a criação de APIs REST.
-- Boa produtividade para um projeto que terá evolução gradual.
+- Django Admin para facilitar tarefas administrativas.
 
-O backend será independente do frontend, permitindo que diferentes aplicações consumam a mesma API futuramente.
+**Vantagens:**
+- Alta produtividade.
+- Estrutura bastante completa.
+- Desenvolvimento rápido de funcionalidades.
+- Curva de aprendizado relativamente acessível.
 
-## 3.3. Banco de dados
+### Alternativa B — Java + Spring Boot
 
-**PostgreSQL**
+- Java: linguagem principal.
+- Spring Boot: framework de desenvolvimento.
+- Spring Data JPA: persistência de dados.
+- Spring Security: autenticação e autorização.
+- Hibernate: ORM.
+- Springdoc OpenAPI: documentação da API.
 
-Será responsável pelo armazenamento dos dados do sistema.
+**Vantagens:**
+- Ecossistema robusto.
+- Forte suporte a aplicações corporativas.
+- Excelente organização de aplicações de médio e grande porte.
+- Recursos consolidados de segurança e persistência.
+- Boa capacidade de manutenção e evolução.
 
-É uma opção robusta, confiável e adequada para aplicações comerciais.
+### Critério de decisão
+
+A escolha deverá considerar:
+- Experiência prévia da equipe.
+- Facilidade de desenvolvimento e manutenção.
+- Curva de aprendizado.
+- Produtividade.
+- Organização da arquitetura.
+- Perspectiva de evolução comercial.
+
+**Status: Pendente de decisão.**
+
+## 3.3. Banco de dados — Pendente de decisão
+
+Duas alternativas estão sendo consideradas:
+
+### Alternativa A — PostgreSQL
+
+Banco de dados relacional robusto, com recursos avançados, boa integridade de dados e excelente suporte a aplicações comerciais.
+
+### Alternativa B — MySQL
+
+Banco de dados relacional amplamente utilizado, com boa documentação, ecossistema consolidado e ampla compatibilidade com diferentes tecnologias.
+
+### Critério de decisão
+
+A escolha deverá considerar:
+- Compatibilidade com o backend escolhido.
+- Facilidade de administração.
+- Desempenho.
+- Integridade e consistência dos dados.
+- Facilidade de implantação.
+- Custos de hospedagem e manutenção.
+
+**Status: Pendente de decisão.**
 
 ## 3.4. Outras tecnologias
 
 - Git e GitHub: versionamento e colaboração.
 - Docker: padronização do ambiente de desenvolvimento e implantação.
-- Pytest ou Django Test: testes automatizados do backend.
 - Vitest e React Testing Library: testes do frontend.
 - Swagger/OpenAPI: documentação da API.
 - GitHub Actions: automação de testes e integração contínua.
@@ -119,7 +160,7 @@ A arquitetura deverá permitir a reutilização da API e das regras de negócio.
 
 **Desktop:** Tauri ou Electron, utilizando a aplicação React existente dentro de uma aplicação desktop.
 
-**Mobile:** React Native com Expo, aproveitando conhecimentos de React, TypeScript, validações, modelos e integração com a API.
+**Mobile:** React Native com Expo, aproveitando conhecimentos de React, validações, modelos e integração com a API.
 
 Não é necessário implementar essas versões no MVP. A prioridade será consolidar a aplicação web.
 
@@ -352,19 +393,18 @@ O desenvolvimento será dividido em entregas incrementais.
 
 ### Etapa 1 — Planejamento e estruturação
 
-- Definição dos requisitos.
-- Levantamento das funcionalidades.
-- Modelagem inicial do banco de dados.
-- Definição da identidade visual.
-- Configuração dos repositórios.
-- Configuração do ambiente de desenvolvimento.
+- [ ] Validar requisitos.
+- [ ] Levantamento das funcionalidades.
+- [ ] Modelagem inicial do banco de dados.
+- [ ] Definição da identidade visual.
+- [ ] Configuração dos repositórios.
+- [ ] Configuração do ambiente de desenvolvimento.
 
 ### Etapa 2 — Fundação da aplicação
 
 - Criação do projeto React.
-- Configuração do TypeScript.
-- Configuração do Django.
-- Configuração do PostgreSQL.
+- Configuração do Django ou Spring-Boot.
+- Configuração do PostgreSQL ou MySQL.
 - Integração entre frontend e backend.
 - Implementação da autenticação.
 
